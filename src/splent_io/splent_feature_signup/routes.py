@@ -1,10 +1,11 @@
-from flask import flash, render_template, redirect, url_for
+from flask import flash, render_template, redirect
 from flask_babel import gettext as _
 from flask_login import current_user
-from pymysql import IntegrityError
+from sqlalchemy.exc import IntegrityError
 
 from splent_io.splent_feature_signup import signup_bp
 from splent_io.splent_feature_signup.forms import SignupForm
+from splent_io.splent_feature_auth.routes import landing_url
 from splent_io.splent_feature_auth.services import AuthenticationService
 from splent_framework.db import db
 
@@ -15,7 +16,7 @@ authentication_service = AuthenticationService()
 @signup_bp.route("/signup/", methods=["GET", "POST"])
 def show_signup_form():
     if current_user.is_authenticated:
-        return redirect(url_for("public.index"))
+        return redirect(landing_url())
 
     form = SignupForm()
     if form.validate_on_submit():
@@ -34,6 +35,6 @@ def show_signup_form():
                 flash(_("Error creating user"), "danger")
             return render_template("signup/signup_form.html", form=form)
 
-        return redirect(url_for("public.index"))
+        return redirect(landing_url())
 
     return render_template("signup/signup_form.html", form=form)
