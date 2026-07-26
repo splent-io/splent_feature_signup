@@ -25,8 +25,11 @@ cli_version = "1.11.0"
 
 # ── Feature Contract (auto-generated) ────────────────────────────────────────
 # Do not edit manually — re-run `splent feature:contract --write` to refresh.
+# Preserved across refreshes: description, category, tags, env, and
+# requires.features_manual (dependencies invisible to static analysis).
 [tool.splent.contract]
-description = "signup feature"
+description = "Public self-registration for closed products (extends the auth login flow)"
+archetype = "light"
 
 [tool.splent.contract.provides]
 routes     = ["/signup/"]
