@@ -1,0 +1,54 @@
+# Spanish translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-07-30 12:00+0000\n"
+"PO-Revision-Date: 2026-07-30 12:00+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: src/splent_io/splent_feature_signup/routes.py:25
+#: src/splent_io/splent_feature_signup/routes.py:33
+#, python-format
+msgid "Email %(email)s is already in use"
+msgstr "El email %(email)s ya está en uso"
+
+#: src/splent_io/splent_feature_signup/routes.py:35
+msgid "Error creating user"
+msgstr "Error al crear el usuario"
+
+#: src/splent_io/splent_feature_signup/templates/hooks/login_footer.html:3
+msgid "Don't have an account?"
+msgstr "¿No tienes cuenta?"
+
+#: src/splent_io/splent_feature_signup/templates/hooks/login_footer.html:3
+msgid "Sign up!"
+msgstr "¡Regístrate!"
+
+#: src/splent_io/splent_feature_signup/templates/hooks/navbar_signup.html:1
+msgid "Sign up"
+msgstr "Registrarse"
+
+#: src/splent_io/splent_feature_signup/templates/hooks/sidebar_signup.html:3
+msgid "Sign Up"
+msgstr "Registrarse"
+
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:82
+msgid "Already an account?"
+msgstr "¿Ya tienes cuenta?"
+
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:82
+msgid "Login"
+msgstr "Iniciar sesión"
+
