@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_signup"
-version = "0.1.0"
+version = "0.1.1"
 readme = "README.md"
 requires-python = ">=3.13"
 
@@ -25,21 +25,23 @@ cli_version = "1.11.0"
 
 # ── Feature Contract (auto-generated) ────────────────────────────────────────
 # Do not edit manually — re-run `splent feature:contract --write` to refresh.
-# Preserved across refreshes: description, category, tags, env, and
-# requires.features_manual (dependencies invisible to static analysis).
+# Preserved across refreshes: description, category, tags, env,
+# requires.features_manual (dependencies invisible to static analysis)
+# and provides.routes_manual (routes built from configuration at
+# registration time, which have no literal path to find in source).
 [tool.splent.contract]
 description = "Public self-registration for closed products (extends the auth login flow)"
 archetype = "light"
 
 [tool.splent.contract.provides]
 routes     = ["/signup/"]
-blueprints = []
+blueprints = ["signup_bp"]
 models     = []
 commands   = []
 hooks      = ["auth.login.form_footer", "layout.anonymous_sidebar", "layout.navbar.anonymous"]
 services   = []
 signals    = []
-translations = []
+translations = ["es"]
 docker     = []
 
 [tool.splent.contract.requires]
@@ -52,4 +54,4 @@ services  = []
 templates = ["hooks/login_footer.html", "hooks/navbar_signup.html", "hooks/sidebar_signup.html", "signup/signup_form.html"]
 models    = []
 hooks     = ["auth.login.form_footer", "layout.anonymous_sidebar", "layout.navbar.anonymous", "signup.form_footer"]
-routes    = false
+routes    = true
