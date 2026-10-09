@@ -52,3 +52,35 @@ msgstr "¿Ya tienes cuenta?"
 msgid "Login"
 msgstr "Iniciar sesión"
 
+
+msgid "Email"
+msgstr "Correo"
+
+msgid "Password"
+msgstr "Contraseña"
+
+msgid "Create account"
+msgstr "Crear cuenta"
+
+msgid "Your email address"
+msgstr "Tu dirección de correo"
+
+msgid "Choose a password"
+msgstr "Elige una contraseña"
+
+msgid "Already have an account?"
+msgstr "¿Ya tienes cuenta?"
+
+msgid "Log in"
+msgstr "Entrar"
+
+msgid "Your account was created and you are logged in."
+msgstr "Tu cuenta se ha creado y ya has entrado."
+
+#, python-format
+msgid "Your account was created. We sent a confirmation link to %(email)s. Follow it to activate the account, then log in."
+msgstr "Tu cuenta se ha creado. Hemos enviado un enlace de confirmación a %(email)s. Síguelo para activar la cuenta y después entra."
+
+#: forms.py
+msgid "At least 8 characters."
+msgstr "Al menos 8 caracteres."
