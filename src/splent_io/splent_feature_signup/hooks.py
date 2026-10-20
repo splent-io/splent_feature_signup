@@ -4,15 +4,26 @@ This feature is OPTIONAL in the SPL. When it is installed it advertises the
 public self-registration route by injecting a "Sign up" link wherever auth shows
 its "Login" link: the login form footer, the anonymous navbar and the anonymous
 sidebar. If the product does not include signup, none of these appear and there
-is simply no public registration — access is granted by the admin.
+is simply no public registration, and access is granted by the admin.
+
+The sign-up page opens slots of its own for other features, see
+templates/signup/signup_form.html and the README.
 """
 
 from splent_framework.hooks.template_hooks import register_template_hook
-from flask import render_template
+from flask import render_template, request
+
+from splent_io.splent_feature_auth.routes import safe_next_url
 
 
 def signup_login_footer():
-    return render_template("hooks/login_footer.html")
+    # A visitor sent to the login on the way to a page who has no account
+    # yet signs up instead, and should still end up on that page. The login
+    # carries it in the query string, and in its form after a failed try.
+    heading_to = safe_next_url(request.form.get("next")) or safe_next_url(
+        request.args.get("next")
+    )
+    return render_template("hooks/login_footer.html", next_url=heading_to)
 
 
 def signup_navbar():

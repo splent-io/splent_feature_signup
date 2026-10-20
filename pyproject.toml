@@ -32,7 +32,7 @@ cli_version = "1.11.0"
 # and provides.routes_manual (routes built from configuration at
 # registration time, which have no literal path to find in source).
 [tool.splent.contract]
-description = "Public self-registration for closed products (extends the auth login flow)"
+description = "Public self-registration for closed products, which other features extend with fields, checks and sign-in buttons"
 archetype = "light"
 
 [tool.splent.contract.provides]
@@ -42,7 +42,7 @@ models     = []
 commands   = []
 hooks      = ["auth.login.form_footer", "layout.anonymous_sidebar", "layout.navbar.anonymous"]
 services   = []
-signals    = []
+signals    = ["signup-submitting"]
 translations = ["es"]
 docker     = []
 
@@ -55,5 +55,5 @@ signals  = []
 services  = []
 templates = ["hooks/login_footer.html", "hooks/navbar_signup.html", "hooks/sidebar_signup.html", "signup/signup_form.html"]
 models    = []
-hooks     = ["auth.login.form_footer", "layout.anonymous_sidebar", "layout.navbar.anonymous", "signup.form_footer"]
+hooks     = ["auth.login.form_footer", "layout.anonymous_sidebar", "layout.navbar.anonymous", "signup.form_fields", "signup.form_footer", "signup.providers"]
 routes    = true

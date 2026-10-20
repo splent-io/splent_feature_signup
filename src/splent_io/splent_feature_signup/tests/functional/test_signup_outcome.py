@@ -16,7 +16,7 @@ from splent_framework.signals.registry import get_signal
 from splent_io.splent_feature_auth.models import User
 from splent_io.splent_feature_auth.routes import landing_url
 from splent_io.splent_feature_auth.services import EMAIL_CONFIRMATION_SERVICE
-from splent_io.splent_feature_signup import routes as signup_routes
+from splent_io.splent_feature_signup import forms as signup_forms
 from splent_io.splent_feature_signup.forms import SignupForm
 
 FORM = {"email": "ada@example.com", "password": "analytical"}
@@ -44,7 +44,9 @@ def _account(test_client, email):
 def _flashed(test_client):
     """The messages waiting for the next page, without consuming them."""
     with test_client.session_transaction() as session:
-        return list(session.get("_flashes", []))
+        # As pairs, whichever way the product's session stores them (a
+        # session kept as JSON gives them back as lists).
+        return [tuple(flash) for flash in session.get("_flashes", [])]
 
 
 def _landing(test_client):
@@ -142,12 +144,13 @@ def test_the_signup_page_extends_the_login_shell(test_client):
     assert 'class="form-field mb-3"' in html
 
 
-# ── Fields a refining feature adds ───────────────────────────────────────────
+# ── Fields a subclass of the form adds ───────────────────────────────────────
 #
-# Whatever a feature adds to the form travels on user-registered. A field that
-# happens to be called role or active must not choose who the account is or
-# whether it opens, and one called user or sender must not collide with the
-# signal's own arguments.
+# register_signup_field refuses these names outright (see test_signup_fields).
+# A subclass of the form can still declare them, and whatever it adds travels
+# on user-registered. A field that happens to be called role or active must
+# not choose who the account is or whether it opens, and one called user or
+# sender must not collide with the signal's own arguments.
 
 
 class _RefinedSignupForm(SignupForm):
@@ -170,7 +173,7 @@ REFINED = {
 
 @pytest.fixture
 def refined_form(monkeypatch):
-    monkeypatch.setattr(signup_routes, "SignupForm", _RefinedSignupForm)
+    monkeypatch.setattr(signup_forms, "SignupForm", _RefinedSignupForm)
 
 
 def test_a_field_called_role_does_not_choose_the_role(test_client, refined_form):
@@ -219,5 +222,5 @@ def test_a_short_password_is_refused_as_on_the_admin_form(test_client):
     )
 
     assert response.status_code == 200
-    assert b"At least 8 characters." in response.data
+    assert b"The password needs at least 8 characters." in response.data
     assert _account(test_client, "short@example.com") is None

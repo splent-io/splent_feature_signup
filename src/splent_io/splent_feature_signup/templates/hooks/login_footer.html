@@ -1,5 +1,5 @@
 <div class="mt-3">
     <div class="col-lg-6 col-12">
-        {{ _('Don\'t have an account?') }} <a href="{{ url_for('signup.show_signup_form') }}">{{ _('Sign up!') }}</a>
+        {{ _('Don\'t have an account?') }} <a href="{{ url_for('signup.show_signup_form', next=next_url) }}">{{ _('Sign up!') }}</a>
     </div>
 </div>
