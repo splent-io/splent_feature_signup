@@ -22,6 +22,7 @@ from splent_io.splent_feature_signup.forms import (
 @pytest.fixture(autouse=True)
 def no_registered_fields(monkeypatch):
     monkeypatch.setattr(forms, "_registered", {})
+    monkeypatch.setattr(forms, "_built", None)
 
 
 @pytest.mark.parametrize("name", ["role", "active", "user", "sender"])
@@ -95,3 +96,56 @@ def test_removing_a_field_takes_it_off_the_next_form():
     remove_signup_field("never-registered")
 
     assert signup_form_class() is SignupForm
+
+
+# ── The class is built once for each state of the registry ──────────────────
+
+
+def test_the_same_fields_give_the_same_class():
+    register_signup_field("name", StringField("Name"), order=10)
+
+    assert signup_form_class() is signup_form_class()
+
+
+def test_registering_another_field_gives_a_new_class_with_it():
+    register_signup_field("name", StringField("Name"), order=10)
+    first = signup_form_class()
+
+    register_signup_field("nickname", StringField("Nickname"))
+    second = signup_form_class()
+
+    assert second is not first
+    assert hasattr(second, "nickname") and not hasattr(first, "nickname")
+    assert signup_form_class() is second
+
+
+def test_replacing_a_field_gives_a_class_with_the_new_one():
+    register_signup_field("name", StringField("Name"), order=10)
+    first = signup_form_class()
+    replacement = StringField("Full name")
+
+    register_signup_field("name", replacement, order=10)
+
+    assert signup_form_class() is not first
+    assert signup_form_class().name is replacement
+
+
+def test_a_new_order_gives_a_class_with_the_new_order():
+    field = StringField("Name")
+    register_signup_field("name", field, order=10)
+    signup_form_class()
+
+    register_signup_field("name", field, order=250)
+
+    assert signup_form_class()._field_order["name"] == 250
+
+
+def test_removing_the_new_field_gives_the_earlier_fields_back():
+    register_signup_field("name", StringField("Name"), order=10)
+    register_signup_field("nickname", StringField("Nickname"))
+    signup_form_class()
+
+    remove_signup_field("nickname")
+
+    assert not hasattr(signup_form_class(), "nickname")
+    assert hasattr(signup_form_class(), "name")

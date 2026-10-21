@@ -92,3 +92,8 @@ msgstr "No hemos podido verificar este registro. Inténtalo de nuevo."
 
 msgid "or continue with"
 msgstr "o continúa con"
+
+#: src/splent_io/splent_feature_signup/forms.py
+#, python-format
+msgid "The password needs at least %(count)d characters."
+msgstr "La contraseña necesita al menos %(count)d caracteres."

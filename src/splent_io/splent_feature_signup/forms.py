@@ -22,15 +22,52 @@ Each registered field is drawn on the page and its value travels on the
 user-registered signal, under its own name, for the feature that keeps it.
 """
 
+from flask_babel import gettext as _
 from flask_babel import lazy_gettext as _l
 from flask_wtf import FlaskForm
 from wtforms import HiddenField, PasswordField, StringField, SubmitField
-from wtforms.validators import DataRequired, Email
+from wtforms.validators import DataRequired, Email, ValidationError
 
-from splent_io.splent_feature_auth.passwords import (
-    PasswordPolicy,
-    confirmation_required,
-)
+#: The shortest password when auth has no password policy of its own: what
+#: the form asked for before that policy existed.
+FALLBACK_MIN_PASSWORD_LENGTH = 8
+
+# auth's password policy (passwords.py), the one every form that sets a
+# password follows. An auth older than it, which a product may still pin,
+# has no such module, and then the sign-up keeps its old rule (at least 8
+# characters, asked once) instead of stopping the product at start-up. An
+# ImportError (no module, or one without these names) and an AttributeError
+# (a module that fails as it loads) both count as that older auth.
+try:
+    from splent_io.splent_feature_auth.passwords import (
+        PasswordPolicy,
+        confirmation_required,
+    )
+except (ImportError, AttributeError):
+
+    class PasswordPolicy:
+        """The old fixed rule, for an auth that has no policy to ask."""
+
+        def __init__(self, repeats: str | None = None):
+            self.repeats = repeats
+
+        def __call__(self, form, field):
+            # Only the first box is checked: without the policy the form
+            # asks once and drops the second (see confirmation_required).
+            if self.repeats is not None:
+                return
+            if len(field.data or "") < FALLBACK_MIN_PASSWORD_LENGTH:
+                raise ValidationError(
+                    _(
+                        "The password needs at least %(count)d characters.",
+                        count=FALLBACK_MIN_PASSWORD_LENGTH,
+                    )
+                )
+
+    def confirmation_required() -> bool:
+        """Never with an older auth, which has no AUTH_PASSWORD_CONFIRM."""
+        return False
+
 
 #: Where the form's own fields sit. A registered field with a lower order
 #: comes before them (a name usually does), one with a higher order after.
@@ -65,7 +102,8 @@ class SignupForm(FlaskForm):
     # than the one active when the module was imported.
     email = StringField(_l("Email"), validators=[DataRequired(), Email()])
     # The product's password policy, the one every other form that sets a
-    # password follows (auth's AUTH_PASSWORD_MIN_LENGTH, never below 8).
+    # password follows (auth's AUTH_PASSWORD_MIN_LENGTH, from 8 to 128), or
+    # the fixed 8 with an auth that has none (see the import above).
     password = PasswordField(
         _l("Password"), validators=[DataRequired(), PasswordPolicy()]
     )
@@ -113,6 +151,10 @@ class SignupForm(FlaskForm):
 # Module level, like the template hook slots, and read-only once the
 # product has started.
 _registered: dict[str, tuple[int, object]] = {}
+
+# The last form class built, with the registry it was built from, so a
+# request reuses it instead of building a class per request.
+_built: tuple[tuple, type] | None = None
 
 
 def register_signup_field(name: str, field, *, order: int = DEFAULT_FIELD_ORDER):
@@ -168,18 +210,31 @@ def remove_signup_field(name: str) -> None:
 def signup_form_class() -> type[SignupForm]:
     """SignupForm plus the fields registered right now.
 
-    Built when a form is needed rather than once at import, so a field that
+    Read when a form is needed rather than once at import, so a field that
     a feature registers after signup has loaded is asked for too, whatever
-    the order the product loads its features in.
+    the order the product loads its features in. The class is built once
+    for each state of the registry and reused while the registry stays as
+    it is, which once the product has started is for good.
     """
+    global _built
     if not _registered:
         return SignupForm
-    attributes = {name: field for name, (_, field) in _registered.items()}
+    # The registry as it is now: every name with its order and the very
+    # field object, so registering a name again builds a new class.
+    snapshot = tuple(
+        (name, order, field) for name, (order, field) in _registered.items()
+    )
+    built = _built
+    if built is not None and built[0] == snapshot:
+        return built[1]
+    attributes = {name: field for name, _order, field in snapshot}
     attributes["_field_order"] = {
         **SignupForm._field_order,
-        **{name: order for name, (order, _) in _registered.items()},
+        **{name: order for name, order, _field in snapshot},
     }
-    return type(SignupForm.__name__, (SignupForm,), attributes)
+    form_class = type(SignupForm.__name__, (SignupForm,), attributes)
+    _built = (snapshot, form_class)
+    return form_class
 
 
 def signup_form(*args, **kwargs) -> SignupForm:

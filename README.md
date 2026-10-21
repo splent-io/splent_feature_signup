@@ -33,7 +33,7 @@ that sets a password. signup has no setting of its own.
 
 | Setting (auth) | Default | On the sign-up form |
 |---|---|---|
-| `AUTH_PASSWORD_MIN_LENGTH` | 8 | The shortest password accepted, never below 8 |
+| `AUTH_PASSWORD_MIN_LENGTH` | 8 | The shortest password accepted, from 8 to 128. No password longer than 128 characters is accepted |
 | `AUTH_PASSWORD_CONFIRM` | false | When true, a second box asks for the password again |
 
 ```toml
@@ -41,6 +41,10 @@ that sets a password. signup has no setting of its own.
 AUTH_PASSWORD_MIN_LENGTH = 12
 AUTH_PASSWORD_CONFIRM = true
 ```
+
+With an auth older than its password policy, which has no `passwords`
+module, the form keeps the rule it had before. It asks once, for at least 8
+characters, and the two settings change nothing.
 
 ## Fields other features add
 
@@ -86,9 +90,10 @@ def keep_the_name(sender, user, name="", surname="", **kwargs):
 | `password`, and its repeat | 200 (`PASSWORD_ORDER`) |
 | A registered field that does not say | 300 (`DEFAULT_FIELD_ORDER`) |
 
-The form is built when a request needs it, so a field registered after
-signup has loaded is asked for too. Registering a name again replaces the
-earlier field. `remove_signup_field(name)` stops asking for one. A field's own
+The registry is read when a request needs the form, so a field registered
+after signup has loaded is asked for too. The form class is built once for
+each set of registered fields and reused while that set stays the same.
+Registering a name again replaces the earlier field. `remove_signup_field(name)` stops asking for one. A field's own
 `render_kw` (a placeholder) and `description` (a line of help) are shown, and
 a `BooleanField` is drawn as a checkbox, so a feature can ask to accept its
 terms with `BooleanField(_l("I accept the terms"), validators=[DataRequired()])`.
