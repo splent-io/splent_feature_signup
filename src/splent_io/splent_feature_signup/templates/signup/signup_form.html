@@ -1,9 +1,10 @@
 {# Same shell and the same markup as auth's login form, so the two pages of
-   the front door look like one site: AUTH_LOGIN_LAYOUT names the shell, and
-   the classes are Bootstrap's names, which the admin shell styles natively
-   and the public theme styles itself. Errors carry form-error (public theme)
-   and text-danger (Bootstrap), so they read as errors in either. #}
-{% extends config.AUTH_LOGIN_LAYOUT or "base_template.html" %}
+   the front door look like one site: shell('login') names the shell
+   (AUTH_LOGIN_LAYOUT, else the application shell), and the classes are
+   Bootstrap's names, which the admin shell styles natively and the public
+   theme styles itself. Errors carry form-error (public theme) and
+   text-danger (Bootstrap), so they read as errors in either. #}
+{% extends shell('login') %}
 
 {% block title %}{{ _('Sign up') }}{% if site is defined %} · {{ site.name }}{% endif %}{% endblock %}
 

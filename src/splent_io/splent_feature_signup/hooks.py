@@ -34,6 +34,13 @@ def signup_sidebar():
     return render_template("hooks/sidebar_signup.html")
 
 
-register_template_hook("auth.login.form_footer", signup_login_footer)
+# Before the other links under the login form, which take the default
+# order (reset's "Forgot your password?"), so a visitor without an account
+# reads how to open one first, in any product.
+SIGNUP_LOGIN_FOOTER_ORDER = 50
+
+register_template_hook(
+    "auth.login.form_footer", signup_login_footer, order=SIGNUP_LOGIN_FOOTER_ORDER
+)
 register_template_hook("layout.navbar.anonymous", signup_navbar)
 register_template_hook("layout.anonymous_sidebar", signup_sidebar)

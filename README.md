@@ -158,8 +158,30 @@ does in auth's `auth.login.providers`.
 register_template_hook("signup.providers", sign_in_button, order=20)
 ```
 
-The page extends `AUTH_LOGIN_LAYOUT`, the shell of the login page, so the two
-look like one site.
+The page extends `shell('login')`, the shell of the login page
+(`AUTH_LOGIN_LAYOUT`, else the application shell), so the two look like one
+site.
+
+## Menus
+
+The feature declares the way to sign up in the framework's menu registry,
+right after auth's Log in, and an application shell that draws
+`menu_sections()` and `user_menu_sections()` shows it to visitors who are
+not signed in.
+
+| Key | Menu | Section | Order | Opens |
+|---|---|---|---|---|
+| `signup` | Sidebar | `anonymous` | 20 | `signup.show_signup_form` |
+| `user_signup` | User menu | `anonymous` | 20 | `signup.show_signup_form` |
+
+A product hides or reorders them by key in `[tool.splent.layout.menu]`. The
+`layout.anonymous_sidebar` and `layout.navbar.anonymous` hooks still draw the
+same links for one minor, for the shells that draw those slots. A shell draws
+the registry or those slots, never both. The next minor drops the hooks.
+
+Under the login form, "Don't have an account?" renders at order 50 in
+`auth.login.form_footer`, before the links that take the default order,
+such as reset's "Forgot your password?".
 
 ## Where the person lands
 
