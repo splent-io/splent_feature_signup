@@ -17,14 +17,20 @@ STAND_IN_SOURCE = (
 
 @pytest.fixture
 def layouts(test_app, monkeypatch):
-    """The stand-in served, and neither setting, whatever the product sets."""
+    """The stand-in served, and neither setting, whatever the product sets.
+
+    Empty strings, not None: shell() reads the environment when the config
+    holds None, and [tool.splent.config] puts a product's AUTH_LOGIN_LAYOUT
+    there.
+    """
     monkeypatch.setattr(
         test_app,
         "jinja_loader",
         ChoiceLoader([DictLoader({STAND_IN: STAND_IN_SOURCE}), test_app.jinja_loader]),
     )
-    monkeypatch.setitem(test_app.config, "AUTH_LOGIN_LAYOUT", None)
-    monkeypatch.setitem(test_app.config, "SPLENT_SHELL_APP", "")
+    for key in ("AUTH_LOGIN_LAYOUT", "SPLENT_SHELL_APP"):
+        monkeypatch.setitem(test_app.config, key, "")
+        monkeypatch.delenv(key, raising=False)
 
 
 def _page(test_client):
