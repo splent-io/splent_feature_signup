@@ -97,6 +97,58 @@ def test_with_a_confirmation_step_the_person_is_told_to_check_their_email(
     assert with_confirmation.get("/account").status_code == 302
 
 
+# ── A product that keeps unconfirmed accounts out ────────────────────────────
+#
+# AUTH_REQUIRE_VERIFIED_EMAIL decides, whatever is installed: true keeps a new
+# account closed until its address is confirmed, false opens it at once even
+# with a confirmation step.
+
+
+@pytest.fixture
+def requiring(test_app, monkeypatch):
+    monkeypatch.setitem(test_app.config, "AUTH_REQUIRE_VERIFIED_EMAIL", True)
+
+
+def test_where_addresses_must_be_confirmed_nobody_is_logged_in(test_client, requiring):
+    response = test_client.post("/signup/", data=FORM)
+
+    assert response.status_code == 302
+    assert response.headers["Location"].endswith("/login")
+    [(category, message)] = _flashed(test_client)
+    assert category == "info"
+    assert "ada@example.com" in message
+    assert _account(test_client, "ada@example.com").active is False
+    with test_client.session_transaction() as session:
+        assert "_user_id" not in session
+    assert test_client.get("/account").status_code == 302
+
+
+def test_where_addresses_must_be_confirmed_the_login_waits_for_the_link(
+    test_client, requiring
+):
+    test_client.post("/signup/", data=FORM)
+
+    response = test_client.post(
+        "/login", data={"email": FORM["email"], "password": FORM["password"]}
+    )
+
+    assert response.status_code == 200
+    assert b'data-reason="inactive"' in response.data
+
+
+def test_a_product_that_signs_in_unconfirmed_accounts_logs_the_person_in(
+    with_confirmation, monkeypatch
+):
+    monkeypatch.setitem(
+        with_confirmation.application.config, "AUTH_REQUIRE_VERIFIED_EMAIL", False
+    )
+
+    response = with_confirmation.post("/signup/", data=FORM)
+
+    assert response.headers["Location"] == _landing(with_confirmation)
+    assert with_confirmation.get("/account").status_code == 200
+
+
 def test_the_form_asks_only_for_what_is_kept(test_client):
     """It asked for a name and a surname that nothing stored."""
     assert {"name", "surname"}.isdisjoint(SignupForm.__dict__)

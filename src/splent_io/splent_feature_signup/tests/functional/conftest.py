@@ -3,9 +3,10 @@
 These tests run inside a product, and the product decides things the tests
 must not depend on: a profile feature may register required fields, a
 captcha may refuse every post that has not solved it, a confirmation feature
-may keep new accounts closed, the product may ask for longer passwords, or
-speak Spanish. Each test starts from the bare feature instead and adds back
-only what it is about. Everything is restored afterwards.
+or AUTH_REQUIRE_VERIFIED_EMAIL may keep new accounts closed, the product may
+ask for longer passwords, or speak Spanish. Each test starts from the bare
+feature instead and adds back only what it is about. Everything is restored
+afterwards.
 """
 
 import pytest
@@ -35,14 +36,18 @@ def signup_alone(test_app, test_client, monkeypatch):
         },
     )
 
-    # No confirmation step: the account opens at once.
+    # No confirmation step: the account opens at once. auth's default for
+    # whether one is asked for, which follows whether a confirmation feature
+    # is installed (a product such as uvlhub sets it to true).
     monkeypatch.delitem(
         test_app.splent_services, EMAIL_CONFIRMATION_SERVICE, raising=False
     )
+    monkeypatch.setitem(test_app.config, "AUTH_REQUIRE_VERIFIED_EMAIL", None)
 
     # auth's defaults for the password policy.
     monkeypatch.setitem(test_app.config, "AUTH_PASSWORD_MIN_LENGTH", MIN_LENGTH_FLOOR)
     monkeypatch.setitem(test_app.config, "AUTH_PASSWORD_CONFIRM", False)
+    monkeypatch.setitem(test_app.config, "AUTH_PASSWORD_BREACH_CHECK", False)
 
     # English, the language these tests read, offered for the length of the
     # test if the product does not offer it.

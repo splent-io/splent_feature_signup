@@ -113,3 +113,27 @@ def test_the_second_copy_is_not_passed_on(test_client, ask_twice):
         signal.disconnect(receiver)
 
     assert heard == [{}]
+
+
+# ── A password found in a known breach (auth's AUTH_PASSWORD_BREACH_CHECK) ──
+
+
+@pytest.fixture
+def breach_check(test_app, monkeypatch):
+    """The breach check on, with the range API replaced: only the password
+    "password1234" is listed. Nothing reaches the network."""
+    passwords = pytest.importorskip("splent_io.splent_feature_auth.passwords")
+    if not hasattr(passwords, "is_breached"):
+        pytest.skip("this auth has no breach check")
+    monkeypatch.setitem(test_app.config, "AUTH_PASSWORD_BREACH_CHECK", True)
+    monkeypatch.setattr(passwords, "is_breached", lambda p: p == "password1234")
+
+
+def test_a_breached_password_opens_no_account(test_client, breach_check):
+    refused = _sign_up(test_client, "password1234")
+
+    assert refused.status_code == 200
+    assert b"data breach" in refused.data
+    assert _account(test_client, "ada@example.com") is None
+
+    assert _sign_up(test_client, "nobody-leaked-this-1").status_code == 302
