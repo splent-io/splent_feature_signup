@@ -114,3 +114,5 @@ msgstr "Entrar"
 #~ msgid "or continue with"
 #~ msgstr "o continúa con"
 
+msgid "Too many sign-ups from this address. Try again later."
+msgstr "Se han hecho demasiados registros desde esta dirección. Inténtalo más tarde."

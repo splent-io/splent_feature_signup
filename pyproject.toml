@@ -42,7 +42,7 @@ docker     = []
 
 [tool.splent.contract.requires]
 features = ["auth"]
-env_vars = []
+env_vars = ["SIGNUP_MAX_PER_HOUR"]
 signals  = []
 
 [tool.splent.contract.extensible]
@@ -51,3 +51,9 @@ templates = ["hooks/login_footer.html", "hooks/navbar_signup.html", "hooks/sideb
 models    = []
 hooks     = ["auth.login.form_footer", "layout.anonymous_sidebar", "layout.navbar.anonymous", "signup.form_fields", "signup.form_footer", "signup.providers"]
 routes    = true
+
+[tool.splent.config]
+SIGNUP_MAX_PER_HOUR = 200
+
+[tool.splent.config_schema]
+SIGNUP_MAX_PER_HOUR = { type = "int", min = 0, bind = "deploy", help = "Sign-ups one address may make an hour. 0 for no limit." }

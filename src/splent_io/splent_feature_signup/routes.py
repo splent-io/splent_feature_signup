@@ -5,9 +5,9 @@ from sqlalchemy.exc import IntegrityError
 
 from splent_io.splent_feature_signup import signup_bp
 from splent_io.splent_feature_signup.forms import RESERVED_FIELD_NAMES, signup_form
-from splent_io.splent_feature_signup.signals import signup_submitting
 from splent_io.splent_feature_auth.routes import landing_url, safe_next_url
 from splent_framework.db import db
+from splent_framework.guard import RATE_LIMITED, form_guard
 from splent_framework.services.service_locator import service_proxy
 
 
@@ -33,14 +33,12 @@ def _extra_fields(form) -> dict:
     }
 
 
-def _refused_by_a_check() -> bool:
-    """Whether a listener of signup-submitting (a captcha, a spam filter)
-    turned this sign-up down. Only an explicit False refuses, so a listener
-    with nothing to say (None) lets it through."""
-    results = signup_submitting.send(
-        None, form=request.form, remoteip=request.remote_addr
-    )
-    return any(value is False for _receiver, value in results)
+# Sign-ups one address may make an hour (SIGNUP_MAX_PER_HOUR), far above a
+# classroom behind one address, and the veto of signup-submitting, the signal
+# a captcha listens to.
+signup_guard = form_guard(
+    "signup", "splent_feature_signup", per_address=200, setting="SIGNUP_MAX_PER_HOUR"
+)
 
 
 def _form_page(form):
@@ -63,8 +61,16 @@ def show_signup_form():
         # After the form is valid, so a mistyped password costs no captcha
         # check, and before the address is looked up, so a refused attempt
         # learns nothing about which addresses have an account.
-        if _refused_by_a_check():
-            flash(_("We could not verify this sign-up. Please try again."), "danger")
+        refused = signup_guard.check()
+        if refused:
+            if refused.reason == RATE_LIMITED:
+                flash(
+                    _("Too many sign-ups from this address. Try again later."), "danger"
+                )
+            else:
+                flash(
+                    _("We could not verify this sign-up. Please try again."), "danger"
+                )
             return _form_page(form)
 
         email = (form.email.data or "").strip()

@@ -10,10 +10,9 @@ The sign-up page opens slots of its own for other features, see
 templates/signup/signup_form.html and the README.
 """
 
-from splent_framework.hooks.template_hooks import register_template_hook
 from flask import render_template, request
-
-from splent_io.splent_feature_auth.routes import safe_next_url
+from splent_framework.hooks.template_hooks import register_template_hook
+from splent_framework.urls import safe_next_url
 
 
 def signup_login_footer():
