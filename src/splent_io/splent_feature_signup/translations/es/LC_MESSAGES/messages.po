@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-07-30 12:00+0000\n"
+"POT-Creation-Date: 2026-10-31 01:54+0000\n"
 "PO-Revision-Date: 2026-07-30 12:00+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -18,15 +18,59 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: src/splent_io/splent_feature_signup/routes.py:25
-#: src/splent_io/splent_feature_signup/routes.py:33
+#: src/splent_io/splent_feature_signup/__init__.py:27
+#: src/splent_io/splent_feature_signup/__init__.py:35
+#: src/splent_io/splent_feature_signup/templates/hooks/navbar_signup.html:1
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:9
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:15
+msgid "Sign up"
+msgstr "Registrarse"
+
+#: src/splent_io/splent_feature_signup/forms.py:62
+#, python-format
+msgid "The password needs at least %(count)d characters."
+msgstr "La contraseña necesita al menos %(count)d caracteres."
+
+#: src/splent_io/splent_feature_signup/forms.py:103
+msgid "Email"
+msgstr "Correo"
+
+#: src/splent_io/splent_feature_signup/forms.py:108
+msgid "Password"
+msgstr "Contraseña"
+
+#: src/splent_io/splent_feature_signup/forms.py:112
+msgid "Repeat the password"
+msgstr "Repite la contraseña"
+
+#: src/splent_io/splent_feature_signup/forms.py:118
+msgid "Create account"
+msgstr "Crear cuenta"
+
+#: src/splent_io/splent_feature_signup/routes.py:67
+msgid "We could not verify this sign-up. Please try again."
+msgstr "No hemos podido verificar este registro. Inténtalo de nuevo."
+
+#: src/splent_io/splent_feature_signup/routes.py:72
+#: src/splent_io/splent_feature_signup/routes.py:87
 #, python-format
 msgid "Email %(email)s is already in use"
 msgstr "El email %(email)s ya está en uso"
 
-#: src/splent_io/splent_feature_signup/routes.py:35
+#: src/splent_io/splent_feature_signup/routes.py:89
 msgid "Error creating user"
 msgstr "Error al crear el usuario"
+
+#: src/splent_io/splent_feature_signup/routes.py:100
+msgid "Your account was created and you are logged in."
+msgstr "Tu cuenta se ha creado y ya has entrado."
+
+#: src/splent_io/splent_feature_signup/routes.py:105
+#, python-format
+msgid ""
+"Your account was created. We sent a confirmation link to %(email)s. "
+"Follow it to activate the account, then log in."
+msgstr "Tu cuenta se ha creado. Hemos enviado un enlace de confirmación a %(email)s. Síguelo para activar la cuenta y después entra."
 
 #: src/splent_io/splent_feature_signup/templates/hooks/login_footer.html:3
 msgid "Don't have an account?"
@@ -36,64 +80,37 @@ msgstr "¿No tienes cuenta?"
 msgid "Sign up!"
 msgstr "¡Regístrate!"
 
-#: src/splent_io/splent_feature_signup/templates/hooks/navbar_signup.html:1
-msgid "Sign up"
-msgstr "Registrarse"
-
 #: src/splent_io/splent_feature_signup/templates/hooks/sidebar_signup.html:3
 msgid "Sign Up"
 msgstr "Registrarse"
 
-#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:82
-msgid "Already an account?"
-msgstr "¿Ya tienes cuenta?"
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:31
+msgid "Or sign up with your email address."
+msgstr "O regístrate con tu dirección de correo."
 
-#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:82
-msgid "Login"
-msgstr "Iniciar sesión"
-
-
-msgid "Email"
-msgstr "Correo"
-
-msgid "Password"
-msgstr "Contraseña"
-
-msgid "Create account"
-msgstr "Crear cuenta"
-
-msgid "Your email address"
-msgstr "Tu dirección de correo"
-
-msgid "Choose a password"
-msgstr "Elige una contraseña"
-
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:88
 msgid "Already have an account?"
 msgstr "¿Ya tienes cuenta?"
 
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:88
 msgid "Log in"
 msgstr "Entrar"
 
-msgid "Your account was created and you are logged in."
-msgstr "Tu cuenta se ha creado y ya has entrado."
+#~ msgid "Already an account?"
+#~ msgstr "¿Ya tienes cuenta?"
 
-#, python-format
-msgid "Your account was created. We sent a confirmation link to %(email)s. Follow it to activate the account, then log in."
-msgstr "Tu cuenta se ha creado. Hemos enviado un enlace de confirmación a %(email)s. Síguelo para activar la cuenta y después entra."
+#~ msgid "Login"
+#~ msgstr "Iniciar sesión"
 
-msgid "Repeat the password"
-msgstr "Repite la contraseña"
+#~ msgid "Your email address"
+#~ msgstr "Tu dirección de correo"
 
-msgid "Type the password again"
-msgstr "Escribe de nuevo la contraseña"
+#~ msgid "Choose a password"
+#~ msgstr "Elige una contraseña"
 
-msgid "We could not verify this sign-up. Please try again."
-msgstr "No hemos podido verificar este registro. Inténtalo de nuevo."
+#~ msgid "Type the password again"
+#~ msgstr "Escribe de nuevo la contraseña"
 
-msgid "or continue with"
-msgstr "o continúa con"
+#~ msgid "or continue with"
+#~ msgstr "o continúa con"
 
-#: src/splent_io/splent_feature_signup/forms.py
-#, python-format
-msgid "The password needs at least %(count)d characters."
-msgstr "La contraseña necesita al menos %(count)d caracteres."

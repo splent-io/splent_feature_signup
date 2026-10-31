@@ -1,0 +1,97 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-10-31 01:54+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: src/splent_io/splent_feature_signup/__init__.py:27
+#: src/splent_io/splent_feature_signup/__init__.py:35
+#: src/splent_io/splent_feature_signup/templates/hooks/navbar_signup.html:1
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:9
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:15
+msgid "Sign up"
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/forms.py:62
+#, python-format
+msgid "The password needs at least %(count)d characters."
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/forms.py:103
+msgid "Email"
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/forms.py:108
+msgid "Password"
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/forms.py:112
+msgid "Repeat the password"
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/forms.py:118
+msgid "Create account"
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/routes.py:67
+msgid "We could not verify this sign-up. Please try again."
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/routes.py:72
+#: src/splent_io/splent_feature_signup/routes.py:87
+#, python-format
+msgid "Email %(email)s is already in use"
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/routes.py:89
+msgid "Error creating user"
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/routes.py:100
+msgid "Your account was created and you are logged in."
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/routes.py:105
+#, python-format
+msgid ""
+"Your account was created. We sent a confirmation link to %(email)s. "
+"Follow it to activate the account, then log in."
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/templates/hooks/login_footer.html:3
+msgid "Don't have an account?"
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/templates/hooks/login_footer.html:3
+msgid "Sign up!"
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/templates/hooks/sidebar_signup.html:3
+msgid "Sign Up"
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:31
+msgid "Or sign up with your email address."
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:88
+msgid "Already have an account?"
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:88
+msgid "Log in"
+msgstr ""
+
