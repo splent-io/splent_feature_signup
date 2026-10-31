@@ -20,30 +20,42 @@
             {% endfor %}
         {% endwith %}
 
+        {# External sign-in buttons (an identity provider, say), first, as
+           the quick way in (UXA-47). Drawn only when one of them renders
+           something, so a product without any shows no empty block. #}
+        {% set providers = render_template_hooks("signup.providers") %}
+        {% if providers %}
+            <div class="signup-providers d-flex flex-wrap align-items-center gap-2 mb-3">
+                {{ providers }}
+            </div>
+            <p class="text-muted small mb-3">{{ _('Or sign up with your email address.') }}</p>
+        {% endif %}
+
         <form action="" method="post" novalidate>
             {{ form.hidden_tag() }}
 
             {# Every visible field of the form, in order, so the fields other
                features register (a profile's name, say) are asked for too.
-               A field this page has no placeholder for keeps its own
+               Each known field says what the browser may fill it with, and
+               the password says what it has to be and can be shown
+               (UXA-46). A field this page does not know keeps its own
                render_kw. #}
-            {% set placeholders = {
-                'email': _('Your email address'),
-                'password': _('Choose a password'),
-                'confirm_password': _('Type the password again'),
-            } %}
             {% set autocomplete = {
+                'name': 'given-name',
+                'surname': 'family-name',
                 'email': 'email',
                 'password': 'new-password',
                 'confirm_password': 'new-password',
             } %}
             {% for field in form if field.widget.input_type not in ('hidden', 'submit') %}
                 {% set known = {} %}
-                {% if field.short_name in placeholders %}
-                    {% set known = {
-                        'placeholder': placeholders[field.short_name],
-                        'autocomplete': autocomplete[field.short_name],
-                    } %}
+                {% if field.short_name in autocomplete %}
+                    {% set known = {'autocomplete': autocomplete[field.short_name]} %}
+                {% endif %}
+                {% if field.short_name == 'email' %}
+                    {% set known = dict(known, type='email', spellcheck='false', autocapitalize='none') %}
+                {% elif field.widget.input_type == 'password' %}
+                    {% set known = dict(known, **{'data-reveal': ''}) %}
                 {% endif %}
                 {% if field.widget.input_type == 'checkbox' %}
                     <div class="form-field form-check mb-3">
@@ -54,6 +66,9 @@
                         {{ field.label(class="form-label") }}
                         {{ field(class="form-control" ~ (" is-invalid" if field.errors else ""), **known) }}
                 {% endif %}
+                    {% if field.short_name == 'password' and password_requirements is defined %}
+                        <p class="form-text text-muted small">{{ password_requirements() }}</p>
+                    {% endif %}
                     {% if field.description %}
                         <p class="form-text text-muted small">{{ field.description }}</p>
                     {% endif %}
@@ -78,16 +93,6 @@
             {% endfor %}
         </form>
 
-        {# External sign-in buttons (an identity provider, say). Drawn only
-           when one of them renders something, so a product without any
-           shows no empty block and no stray words. #}
-        {% set providers = render_template_hooks("signup.providers") %}
-        {% if providers %}
-            <div class="signup-providers d-flex flex-wrap align-items-center gap-2 mb-3">
-                <span class="text-muted small">{{ _('or continue with') }}</span>
-                {{ providers }}
-            </div>
-        {% endif %}
 
     </div>
 </div>

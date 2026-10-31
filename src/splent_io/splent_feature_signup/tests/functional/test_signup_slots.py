@@ -38,21 +38,23 @@ def test_a_widget_renders_inside_the_form_above_the_button(test_client):
     assert html.index('class="captcha-widget"') < _end_of_the_form(html)
 
 
-def test_providers_render_after_the_form(test_client):
+def test_providers_render_before_the_form(test_client):
+    # The quick way in, first, then the form with an address (UXA-47).
     register_template_hook("signup.providers", _provider)
 
     html = _page(test_client)
 
     assert 'class="provider"' in html
     assert "signup-providers" in html
-    assert _end_of_the_form(html) < html.index('class="provider"')
+    assert html.index('class="provider"') < html.index('name="submit"')
+    assert "Or sign up with your email address." in html
 
 
 def test_without_providers_there_is_no_empty_block(test_client):
     html = _page(test_client)
 
     assert "signup-providers" not in html
-    assert "or continue with" not in html
+    assert "Or sign up with your email address." not in html
 
 
 def test_a_provider_that_renders_nothing_leaves_no_block(test_client):
