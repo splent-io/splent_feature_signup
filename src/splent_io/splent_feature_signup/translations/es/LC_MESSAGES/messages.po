@@ -122,3 +122,9 @@ msgstr "Solicitar acceso"
 
 msgid "Send request"
 msgstr "Enviar solicitud"
+
+msgid "All fields are required."
+msgstr "Todos los campos son obligatorios."
+
+msgid "Fields marked with * are required."
+msgstr "Los campos marcados con * son obligatorios."

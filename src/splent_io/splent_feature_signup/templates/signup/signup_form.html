@@ -34,6 +34,18 @@
         <form action="" method="post" novalidate>
             {{ form.hidden_tag() }}
 
+            {# Which fields have to be filled in, said before the first one:
+               one line when all of them do, an asterisk on each one that
+               does when only some do, and nothing when none does. #}
+            {% set required = namespace(all=true, any=false) %}
+            {% for field in form if field.widget.input_type not in ('hidden', 'submit') %}
+                {% if field.flags.required %}{% set required.any = true %}{% else %}{% set required.all = false %}{% endif %}
+            {% endfor %}
+            {% set mark_required = required.any and not required.all %}
+            {% if required.any %}
+                <p class="form-required-note text-muted small mb-3">{{ _('All fields are required.') if required.all else _('Fields marked with * are required.') }}</p>
+            {% endif %}
+
             {# Every visible field of the form, in order, so the fields other
                features register (a profile's name, say) are asked for too.
                Each known field says what the browser may fill it with, and
@@ -60,10 +72,10 @@
                 {% if field.widget.input_type == 'checkbox' %}
                     <div class="form-field form-check mb-3">
                         {{ field(class="form-check-input" ~ (" is-invalid" if field.errors else "")) }}
-                        {{ field.label(class="form-check-label") }}
+                        <label class="form-check-label" for="{{ field.id }}">{{ field.label.text }}{% if mark_required and field.flags.required %} <span class="form-required" aria-hidden="true">*</span>{% endif %}</label>
                 {% else %}
                     <div class="form-field mb-3">
-                        {{ field.label(class="form-label") }}
+                        <label class="form-label" for="{{ field.id }}">{{ field.label.text }}{% if mark_required and field.flags.required %} <span class="form-required" aria-hidden="true">*</span>{% endif %}</label>
                         {{ field(class="form-control" ~ (" is-invalid" if field.errors else ""), **known) }}
                 {% endif %}
                     {% if field.short_name == 'password' and password_requirements is defined %}

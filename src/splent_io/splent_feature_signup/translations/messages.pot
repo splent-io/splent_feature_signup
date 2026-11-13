@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-13 17:17+0000\n"
+"POT-Creation-Date: 2026-11-13 22:09+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -99,15 +99,23 @@ msgstr ""
 msgid "Or sign up with your email address."
 msgstr ""
 
-#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:88
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:46
+msgid "All fields are required."
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:46
+msgid "Fields marked with * are required."
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:100
 msgid "Send request"
 msgstr ""
 
-#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:94
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:106
 msgid "Already have an account?"
 msgstr ""
 
-#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:94
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:106
 msgid "Log in"
 msgstr ""
 
