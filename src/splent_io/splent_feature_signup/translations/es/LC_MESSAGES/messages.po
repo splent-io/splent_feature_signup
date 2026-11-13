@@ -116,3 +116,9 @@ msgstr "Entrar"
 
 msgid "Too many sign-ups from this address. Try again later."
 msgstr "Se han hecho demasiados registros desde esta dirección. Inténtalo más tarde."
+
+msgid "Request access"
+msgstr "Solicitar acceso"
+
+msgid "Send request"
+msgstr "Enviar solicitud"

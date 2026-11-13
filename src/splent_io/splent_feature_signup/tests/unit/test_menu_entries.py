@@ -32,3 +32,14 @@ def test_the_user_menu_entry(registered):
     assert _entries(menu_registry.get_user_menu_items()) == [
         ("user_signup", "anonymous", 20, "signup.show_signup_form", "user-plus"),
     ]
+
+
+def test_the_label_says_request_access_when_sign_up_is_a_request(
+    registered, test_app, monkeypatch
+):
+    (item,) = menu_registry.get_menu_items()
+    with test_app.test_request_context():
+        monkeypatch.setitem(test_app.config, "SIGNUP_BY_REQUEST", False)
+        assert str(item.label) == "Registrarse"
+        monkeypatch.setitem(test_app.config, "SIGNUP_BY_REQUEST", True)
+        assert str(item.label) == "Solicitar acceso"

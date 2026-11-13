@@ -1,5 +1,5 @@
 <li class="sidebar-item {{ 'active' if request.endpoint == 'signup.show_signup_form' else '' }}">
     <a class="sidebar-link" href="{{ url_for('signup.show_signup_form') }}">
-        {{ icon('user-plus', size=24, class_='align-middle') }} <span class="align-middle">{{ _('Sign Up') }}</span>
+        {{ icon('user-plus', size=24, class_='align-middle') }} <span class="align-middle">{{ _('Request access') if config.SIGNUP_BY_REQUEST else _('Sign Up') }}</span>
     </a>
 </li>

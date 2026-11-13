@@ -6,13 +6,13 @@
    text-danger (Bootstrap), so they read as errors in either. #}
 {% extends shell('login') %}
 
-{% block title %}{{ _('Sign up') }}{% if site is defined %} · {{ site.name }}{% endif %}{% endblock %}
+{% block title %}{{ _('Request access') if config.SIGNUP_BY_REQUEST else _('Sign up') }}{% if site is defined %} · {{ site.name }}{% endif %}{% endblock %}
 
 {% block content %}
 <div class="container section">
     <div class="form-page">
 
-        <h1>{{ _('Sign up') }}</h1>
+        <h1>{{ _('Request access') if config.SIGNUP_BY_REQUEST else _('Sign up') }}</h1>
 
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% for category, message in messages %}
@@ -82,7 +82,13 @@
                captcha widget. Its check listens to signup-submitting. #}
             {{ render_template_hooks("signup.form_fields") }}
 
+            {# SIGNUP_BY_REQUEST: what is sent is a request someone approves
+               (account_approval sets it), so every label says so. #}
+            {% if config.SIGNUP_BY_REQUEST %}
+            {{ form.submit(class="btn btn-primary mb-3", value=_('Send request')) }}
+            {% else %}
             {{ form.submit(class="btn btn-primary mb-3") }}
+            {% endif %}
 
             <p>
                 {{ _('Already have an account?') }} <a href="{{ url_for('auth.login', next=form.next.data or None) }}">{{ _('Log in') }}</a>

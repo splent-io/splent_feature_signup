@@ -1,1 +1,1 @@
-<a class="nav-link d-none d-sm-inline-block" href="{{ url_for('signup.show_signup_form') }}">{{ _('Sign up') }}</a>
+<a class="nav-link d-none d-sm-inline-block" href="{{ url_for('signup.show_signup_form') }}">{{ _('Request access') if config.SIGNUP_BY_REQUEST else _('Sign up') }}</a>

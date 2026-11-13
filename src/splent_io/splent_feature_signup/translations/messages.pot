@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-31 01:54+0000\n"
+"POT-Creation-Date: 2026-11-13 17:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,8 +17,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: src/splent_io/splent_feature_signup/__init__.py:27
-#: src/splent_io/splent_feature_signup/__init__.py:35
+#: src/splent_io/splent_feature_signup/__init__.py:22
+#: src/splent_io/splent_feature_signup/templates/hooks/login_footer.html:3
+#: src/splent_io/splent_feature_signup/templates/hooks/navbar_signup.html:1
+#: src/splent_io/splent_feature_signup/templates/hooks/sidebar_signup.html:3
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:9
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:15
+msgid "Request access"
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/__init__.py:23
 #: src/splent_io/splent_feature_signup/templates/hooks/navbar_signup.html:1
 #: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:9
 #: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:15
@@ -46,25 +54,29 @@ msgstr ""
 msgid "Create account"
 msgstr ""
 
-#: src/splent_io/splent_feature_signup/routes.py:67
-msgid "We could not verify this sign-up. Please try again."
+#: src/splent_io/splent_feature_signup/routes.py:68
+msgid "Too many sign-ups from this address. Try again later."
 msgstr ""
 
 #: src/splent_io/splent_feature_signup/routes.py:72
-#: src/splent_io/splent_feature_signup/routes.py:87
+msgid "We could not verify this sign-up. Please try again."
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/routes.py:78
+#: src/splent_io/splent_feature_signup/routes.py:93
 #, python-format
 msgid "Email %(email)s is already in use"
 msgstr ""
 
-#: src/splent_io/splent_feature_signup/routes.py:89
+#: src/splent_io/splent_feature_signup/routes.py:95
 msgid "Error creating user"
 msgstr ""
 
-#: src/splent_io/splent_feature_signup/routes.py:100
+#: src/splent_io/splent_feature_signup/routes.py:106
 msgid "Your account was created and you are logged in."
 msgstr ""
 
-#: src/splent_io/splent_feature_signup/routes.py:105
+#: src/splent_io/splent_feature_signup/routes.py:111
 #, python-format
 msgid ""
 "Your account was created. We sent a confirmation link to %(email)s. "
@@ -88,10 +100,14 @@ msgid "Or sign up with your email address."
 msgstr ""
 
 #: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:88
+msgid "Send request"
+msgstr ""
+
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:94
 msgid "Already have an account?"
 msgstr ""
 
-#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:88
+#: src/splent_io/splent_feature_signup/templates/signup/signup_form.html:94
 msgid "Log in"
 msgstr ""
 
