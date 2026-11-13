@@ -31,6 +31,6 @@ def test_an_asterisk_on_each_required_field_when_some_are_optional(test_client):
     name = html.index('for="name"')
     nickname = html.index('for="nickname"')
     assert 'class="form-required"' in html[name : html.index("</label>", name)]
-    assert 'class="form-required"' not in html[
-        nickname : html.index("</label>", nickname)
-    ]
+    assert (
+        'class="form-required"' not in html[nickname : html.index("</label>", nickname)]
+    )
