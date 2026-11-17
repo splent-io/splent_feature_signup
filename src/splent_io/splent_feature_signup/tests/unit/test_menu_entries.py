@@ -6,6 +6,7 @@ test and the product's entries are back when it ends.
 """
 
 import pytest
+from flask_babel import force_locale
 
 from splent_framework.nav import menu_registry
 from splent_io.splent_feature_signup import _register_menus
@@ -37,9 +38,11 @@ def test_the_user_menu_entry(registered):
 def test_the_label_says_request_access_when_sign_up_is_a_request(
     registered, test_app, monkeypatch
 ):
+    """In the request's language, whatever the product's default is: the
+    locale is forced, so a product in English and one in Spanish both pass."""
     (item,) = menu_registry.get_menu_items()
-    with test_app.test_request_context():
+    with test_app.test_request_context(), force_locale("en"):
         monkeypatch.setitem(test_app.config, "SIGNUP_BY_REQUEST", False)
-        assert str(item.label) == "Registrarse"
+        assert str(item.label) == "Sign up"
         monkeypatch.setitem(test_app.config, "SIGNUP_BY_REQUEST", True)
-        assert str(item.label) == "Solicitar acceso"
+        assert str(item.label) == "Request access"
