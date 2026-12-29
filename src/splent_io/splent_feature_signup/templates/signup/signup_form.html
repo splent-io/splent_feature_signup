@@ -14,11 +14,7 @@
 
         <h1>{{ _('Request access') if config.SIGNUP_BY_REQUEST else _('Sign up') }}</h1>
 
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% for category, message in messages %}
-                <div class="alert alert-{{ category }}">{{ message }}</div>
-            {% endfor %}
-        {% endwith %}
+        {{ flashes() }}
 
         {# External sign-in buttons (an identity provider, say), first, as
            the quick way in (UXA-47). Drawn only when one of them renders
