@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_signup"
-version = "0.7.1"
+version = "0.8.0"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "LGPL-3.0-or-later"
@@ -51,6 +51,9 @@ templates = ["hooks/login_footer.html", "hooks/navbar_signup.html", "hooks/sideb
 models    = []
 hooks     = ["auth.login.form_footer", "layout.anonymous_sidebar", "layout.navbar.anonymous", "signup.form_fields", "signup.form_footer", "signup.providers"]
 routes    = true
+
+[tool.splent.contract.front]
+guarded_form = ["/signup/"]
 
 [tool.splent.config]
 SIGNUP_MAX_PER_HOUR = 200
