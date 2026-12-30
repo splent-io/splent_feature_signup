@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_signup"
-version = "0.7.0"
+version = "0.7.1"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "LGPL-3.0-or-later"
@@ -43,7 +43,6 @@ docker     = []
 [tool.splent.contract.requires]
 features = ["auth"]
 env_vars = ["SIGNUP_MAX_PER_HOUR"]
-config_keys = ["SIGNUP_BY_REQUEST"]
 signals  = []
 
 [tool.splent.contract.extensible]
