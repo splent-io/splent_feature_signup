@@ -7,6 +7,7 @@ from splent_io.splent_feature_signup import signup_bp
 from splent_io.splent_feature_signup.forms import RESERVED_FIELD_NAMES, signup_form
 from splent_io.splent_feature_auth.routes import landing_url, safe_next_url
 from splent_framework.db import db
+from splent_framework.front import guarded_form
 from splent_framework.guard import RATE_LIMITED, form_guard
 from splent_framework.services.service_locator import service_proxy
 
@@ -46,6 +47,7 @@ def _form_page(form):
 
 
 @signup_bp.route("/signup/", methods=["GET", "POST"])
+@guarded_form
 def show_signup_form():
     if current_user.is_authenticated:
         return redirect(safe_next_url(request.args.get("next")) or landing_url())
