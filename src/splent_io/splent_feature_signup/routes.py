@@ -6,7 +6,6 @@ from sqlalchemy.exc import IntegrityError
 from splent_io.splent_feature_signup import signup_bp
 from splent_io.splent_feature_signup.forms import RESERVED_FIELD_NAMES, signup_form
 from splent_io.splent_feature_auth.routes import landing_url, safe_next_url
-from splent_framework.db import db
 from splent_framework.front import guarded_form
 from splent_framework.guard import RATE_LIMITED, form_guard
 from splent_framework.services.service_locator import service_proxy
@@ -90,7 +89,6 @@ def show_signup_form():
                 **_extra_fields(form),
             )
         except IntegrityError as exc:
-            db.session.rollback()
             if "Duplicate entry" in str(exc):
                 flash(_("Email %(email)s is already in use", email=email), "danger")
             else:
